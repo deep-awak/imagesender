@@ -1,4 +1,4 @@
 sudo apt-get install jq
-export API_URL_SSM="`aws ssm get-parameter --name /examen-5d8d2ac5/$1/api/url`"
+export API_URL_SSM="`aws ssm get-parameter --name /sender-f2580734/$1/api/url`"
 export API_URL=`echo $API_URL_SSM | jq -r '.Parameter.Value'`
 curl --fail "$API_URL$2"
